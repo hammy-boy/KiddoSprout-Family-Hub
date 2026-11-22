@@ -176,4 +176,22 @@ assert.ok(
   "the inherited Story Theater night focus ring must have at least 3:1 contrast against its dark cards"
 );
 
+const polishedIndex = await read("index.html");
+const polishedStyles = await read("style.css");
+assert.match(
+  polishedIndex,
+  /id="settingsToggle"[^>]*aria-label="Open settings menu"[^>]*><span aria-hidden="true">⚙<\/span><span class="icon-button-label" data-i18n="settings\.title">Settings<\/span><\/button>/,
+  "the settings button must show a translated visible label, hide the gear glyph from screen readers, and keep a name containing that label"
+);
+assert.match(
+  polishedStyles,
+  /:is\(h1, h2, h3, main\)\[tabindex="-1"\]:focus\s*\{\s*outline:\s*none;/,
+  "programmatically focused headings must not show a stray focus box on page load"
+);
+assert.doesNotMatch(
+  polishedStyles,
+  /:is\([^)]*\b(?:button|a|input|select|textarea|summary)\b[^)]*\)\[tabindex="-1"\]:focus\s*\{\s*outline:\s*none/,
+  "interactive controls must never lose their focus outline"
+);
+
 console.log("Accessibility resilience checks passed.");

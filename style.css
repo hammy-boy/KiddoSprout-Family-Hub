@@ -1786,6 +1786,26 @@
       line-height: 1;
     }
 
+    .labelled-icon-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: auto;
+      min-width: 44px;
+      padding: 0 12px;
+    }
+
+    .icon-button-label {
+      font-size: 0.95rem;
+    }
+
+    /* Headings and <main> receive focus only programmatically (tabindex="-1")
+       so screen readers announce the new view; they are not interactive, so
+       the browser's default focus box would only look like a stray border. */
+    :is(h1, h2, h3, main)[tabindex="-1"]:focus {
+      outline: none;
+    }
+
     .small-icon {
       width: 44px;
       height: 44px;
@@ -5325,6 +5345,10 @@
         min-width: 44px;
         width: 44px;
         height: 44px;
+      }
+
+      .labelled-icon-button {
+        width: auto;
       }
 
       input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
