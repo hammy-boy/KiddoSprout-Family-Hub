@@ -1282,3 +1282,12 @@ assert.doesNotMatch(functionRange(app, "sendMoodCheckin", "saveFamilyRules"),
 
 new Function(app);
 console.log("Main UI safety checks passed: focus containment, confirmed save batching, rollback safety, and bounded request queues.");
+
+// Decluttered parent dashboard: no duplicate Setup folder, schedules discoverable,
+// and the large bedtime banner only appears when a bedtime schedule exists.
+assert.doesNotMatch(index, /data-i18n="sidebar\.setup"/, "the Setup sidebar folder duplicated the Open cards and must stay removed");
+assert.match(index, /data-i18n="settings\.advanced\.help">[^<]*bedtime schedules\./, "Advanced Settings must say it holds the schedules now that the Setup shortcut is gone");
+assert.match(index, /id="familyScheduleSettings"/, "schedule settings must remain on the page");
+const bedtimeRenderer = app.slice(app.indexOf("function renderBedtimeStatus"), app.indexOf("function renderParentNote"));
+assert.match(bedtimeRenderer, /bedtimeBanner\.hidden = !enabled;/, "the bedtime banner must hide while no schedule is set");
+assert.match(style, /\.lock-screen\[hidden\]\s*\{\s*display:\s*none;/, "a hidden bedtime banner must not keep its grid display");

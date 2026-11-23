@@ -3470,6 +3470,8 @@
       if (!child) {
         if (childWelcome) childWelcome.textContent = translate("mode.noChild", {}, "Add a child profile");
         if (deviceState) deviceState.textContent = translate("parent.noChild", {}, "No child selected");
+        const bedtimeBanner = deviceState?.closest(".lock-screen");
+        if (bedtimeBanner) bedtimeBanner.hidden = false;
         if (deviceSub) deviceSub.textContent = translate("parent.noChildHelp", {}, "Create a child profile before using controls.");
         const appName = document.querySelector("#appName");
         const appMeta = document.querySelector("#appMeta");
@@ -6557,6 +6559,10 @@
       const lockState = document.querySelector("#lockState");
       const deviceState = document.querySelector("#deviceState");
       const deviceSub = document.querySelector("#deviceSub");
+      // The large status banner only earns its space while a bedtime schedule
+      // exists; "off" is already shown by the toggle and the summary metric.
+      const bedtimeBanner = (deviceState || deviceSub)?.closest(".lock-screen");
+      if (bedtimeBanner) bedtimeBanner.hidden = !enabled;
       if (lockState) {
         const key = active ? "schedule.activeNow" : enabled ? "schedule.scheduled" : "schedule.off";
         const fallback = active ? "Active now" : enabled ? "Scheduled" : "Off";
@@ -7020,6 +7026,7 @@
       flyerAllowedToggle.checked = false;
       flyerAllowedLabel.textContent = "Add a child profile before changing game access.";
       document.querySelector("#deviceState").textContent = translate("parent.noChild", {}, "No child selected");
+      document.querySelector("#deviceState").closest(".lock-screen").hidden = false;
       document.querySelector("#deviceSub").textContent = translate("parent.noChildHelp", {}, "Create a child profile before using controls.");
       document.querySelector("#appName").textContent = translate("parent.noRequest", {}, "No request yet");
       document.querySelector("#appMeta").textContent = translate("parent.noRequestHelp", {}, "Requests appear here after a child profile exists.");
