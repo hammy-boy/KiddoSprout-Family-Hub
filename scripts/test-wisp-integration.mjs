@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import test from "node:test";
 
 const ROOT = new URL("../", import.meta.url);
@@ -104,15 +107,23 @@ test("KiddoSprout serves Wisp and every relative page asset exists", async () =>
   assert.match(nginxConfig, /location\s*=\s*\/wisp\s*\{[\s\S]*?\/wisp\/pages\/index\.html/);
   assert.match(nginxConfig, /location\s*=\s*\/wisp\/\s*\{[\s\S]*?\/wisp\/pages\/index\.html/);
 
+  // Pages are served from /wisp/pages/ (nginx and the public build both copy
+  // frontend/ to /wisp/), and GitHub Pages adds a project prefix. Resolve each
+  // link exactly as a browser would at that served address, so a link that
+  // climbs above the KiddoSprout site root fails instead of passing by luck.
+  const SITE = "https://example.test/KiddoSprout-Family-Hub/";
   for (const { name, text } of pageFiles) {
-    const pageUrl = new URL(name, PAGES);
+    const servedPage = new URL(`wisp/pages/${name}`, SITE);
     const references = [...text.matchAll(/(?:src|href)=["']((?:\.\.?\/)[^"'?#]+)(?:[?#][^"']*)?["']/g)]
       .map((match) => match[1]);
     for (const reference of references) {
-      assertPresent(
-        await source(new URL(reference, pageUrl)),
-        `${name} relative asset ${reference}`
-      );
+      const served = new URL(reference, servedPage).href;
+      assert.ok(served.startsWith(SITE), `${name} link ${reference} must stay inside the KiddoSprout site`);
+      const sitePath = served.slice(SITE.length);
+      const file = sitePath.startsWith("wisp/")
+        ? new URL(sitePath.slice("wisp/".length), FRONTEND)
+        : new URL(sitePath, ROOT);
+      assertPresent(await source(file), `${name} relative asset ${reference}`);
     }
   }
 });
@@ -551,4 +562,20 @@ test("The integration guide keeps deployment steps safe and credential-free", ()
   }
   assert.doesNotMatch(integrationGuide, /sb_secret_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/,
     "Documentation must never contain a real secret or access token.");
+});
+
+test("every Wisp browser script parses as an ES module", async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), "wisp-syntax-"));
+  try {
+    const names = (await readdir(SCRIPTS)).filter((name) => name.endsWith(".js"));
+    assert.ok(names.length > 0, "Wisp must ship browser scripts");
+    for (const name of names) {
+      const copy = path.join(directory, name.replace(/\.js$/, ".mjs"));
+      await writeFile(copy, await readFile(new URL(name, SCRIPTS), "utf8"));
+      const result = spawnSync(process.execPath, ["--check", copy], { encoding: "utf8" });
+      assert.equal(result.status, 0, `${name} must parse; a syntax error blanks the whole page.\n${result.stderr}`);
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });

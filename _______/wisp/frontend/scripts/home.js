@@ -174,7 +174,7 @@ function render(chats) {
     message: chat.lastMessage?.content || "",
     createdAt: chat.lastMessage?.created_at || "",
     unread: chat.unreadCount || 0,
-  })).concat(`|searching:${searching}|more:${hasMoreChats}`);
+  }))) + `|searching:${searching}|more:${hasMoreChats}`;
   if (signature === lastRenderSignature) return;
   lastRenderSignature = signature;
   const focusedChatId = document.activeElement?.closest?.("[data-chat-id]")?.dataset.chatId || "";

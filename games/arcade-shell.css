@@ -51,6 +51,48 @@ body {
 
 [data-hub-lock]:not(.hidden) {
   display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  text-align: center;
+}
+
+[data-hub-lock] > :is(h1, p) {
+  max-width: 34rem;
+  margin: 0;
+}
+
+[data-hub-lock] > h1 {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  line-height: 1.15;
+}
+
+[data-hub-lock] > p {
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+/* The only way out of the lock screen, so make it a real, thumb-sized button. */
+[data-hub-lock] > a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  color: #fff;
+  background: #1f7a5a;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+[data-hub-lock] > a:hover {
+  background: #17634a;
 }
 
 @media (prefers-reduced-motion: reduce) {
