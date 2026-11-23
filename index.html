@@ -157,33 +157,13 @@
           <details class="feature-folder child-only" open>
             <summary data-i18n="sidebar.start">Start</summary>
             <button data-jump="childStart" data-i18n="sidebar.childHome">Child Home</button>
-            <button data-jump="dailySpark" data-i18n="sidebar.dailySpark">Daily Spark</button>
             <button data-jump="hubs" data-i18n="sidebar.kidHubs">Kid Hubs</button>
-            <button data-jump="avatarStudio" data-i18n="sidebar.avatar">Avatar Studio</button>
-          </details>
-          <details class="feature-folder child-only" open>
-            <summary data-i18n="sidebar.goals">Goals</summary>
-            <button data-jump="badges" data-i18n="sidebar.badges">Badges</button>
-            <button data-jump="achievementHub" data-i18n="sidebar.achievements">Achievements</button>
-            <button data-jump="streaks" data-i18n="sidebar.streaks">Streaks</button>
+            <button data-jump="moreApps" data-i18n="child.moreApps">More Apps</button>
             <button data-jump="todayPlanSection" data-i18n="sidebar.todayPlan">Today Plan</button>
-            <button data-jump="dailyGoals" data-i18n="sidebar.goalBoard">Goal Board</button>
-          </details>
-          <details class="feature-folder child-only" open>
-            <summary data-i18n="sidebar.learning">Learning & Care</summary>
-            <button data-jump="homework" data-i18n="sidebar.homework">Homework</button>
-            <button data-jump="homeschoolHub" data-i18n="sidebar.homeschool">Homeschool Hub</button>
-            <button data-jump="focusSession" data-i18n="sidebar.focus">Focus Session</button>
+            <button data-jump="badges" data-i18n="sidebar.badges">Badges</button>
+            <button data-jump="avatarStudio" data-i18n="sidebar.avatar">Avatar Studio</button>
             <button data-jump="familyCallChild" >Wisp</button>
-            <button data-jump="parentChat" data-i18n="sidebar.parentChat">Parent Chat</button>
-            <button data-jump="parentNote" data-i18n="sidebar.parentNote">Parent Note</button>
-            <button data-jump="dailySchedule" data-i18n="sidebar.schedule">Schedule</button>
             <button data-jump="helpSafety" data-i18n="sidebar.help">Help & Safety</button>
-            <button data-jump="checkIn" data-i18n="sidebar.checkIn">Check-In</button>
-            <button data-jump="reading" data-i18n="sidebar.reading">Reading Log</button>
-            <button data-jump="healthyBreaks" data-i18n="sidebar.breaks">Healthy Breaks</button>
-            <button data-jump="chores" data-i18n="sidebar.chores">Chores</button>
-            <button data-jump="kindness" data-i18n="sidebar.kindness">Kindness Quest</button>
           </details>
           <details class="feature-folder parent-only" id="parentHomeFolder" open>
             <summary data-i18n="sidebar.parentHome">Parent Home</summary>
@@ -821,21 +801,13 @@
         </div>
       </section>
 
-      <section class="card child-only lively-panel" id="dailySpark" aria-label="Daily spark" style="margin-bottom: 18px;">
+      <section class="card child-only" id="moreApps" aria-labelledby="moreAppsTitle" style="margin-bottom: 18px;">
         <div class="card-head">
           <div>
-            <h2 data-i18n="child.dailySpark">Daily Spark</h2>
-            <p class="small">A fresh idea, a tiny challenge, and room for your next apps.</p>
+            <h2 id="moreAppsTitle" data-i18n="child.moreApps">More Apps</h2>
           </div>
-          <button class="tiny" id="newSpark" data-i18n="child.newSpark">New Spark</button>
         </div>
-        <div class="spark-layout">
-          <article class="spark-card">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span class="small">Today's idea</span>
-            <strong id="sparkTitle">Ready to grow</strong>
-            <p class="small" id="sparkText">Pick one hub and finish a small win.</p>
-          </article>
+        <div class="spark-layout more-apps-layout">
           <article class="mini-card coming-soon spending-slot">
             <span class="small">Connected app</span>
             <strong>Smart Spending</strong>
@@ -856,13 +828,6 @@
             <p class="small">Explore all 118 elements, search their names, and discover their families.</p>
             <a class="mini-link" href="https://hammy-boy.github.io/Projects/" target="_blank" rel="noopener noreferrer">Open Periodic Table ↗</a>
             <p class="small">Opens The Little Elements Lab in a new tab.</p>
-          </article>
-          <article class="mini-card spending-slot" aria-labelledby="dailyWispTitle">
-            <span class="small">Messaging app</span>
-            <strong id="dailyWispTitle">Wisp</strong>
-            <p class="small">Open the Wisp app for direct messages and internet calls.</p>
-            <a class="mini-link" href="wisp/pages/index.html">Open Wisp</a>
-            <p class="small">Live messages and calls need the account service to be connected.</p>
           </article>
         </div>
       </section>

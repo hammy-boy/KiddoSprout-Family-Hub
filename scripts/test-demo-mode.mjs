@@ -425,7 +425,11 @@ assert.match(index, /Interactive demo sandbox[\s\S]*?Use made-up details only/i,
 assert.match(index, /premium voices stay off/i);
 
 const featureFolderTags = [...index.matchAll(/<details class="feature-folder[^"]*"[^>]*>/g)].map(([tag]) => tag);
-assert.equal(featureFolderTags.length, 5, "The dashboard must keep all five navigation folders.");
+// Decluttered: one short child folder and one parent folder. The removed folders
+// only repeated sections that are visible on the same page.
+assert.equal(featureFolderTags.length, 2, "The dashboard keeps one child and one parent navigation folder.");
+assert.equal(featureFolderTags.filter((tag) => /child-only/.test(tag)).length, 1);
+assert.equal(featureFolderTags.filter((tag) => /parent-only/.test(tag)).length, 1);
 featureFolderTags.forEach((tag) => assert.match(tag, /\sopen(?:\s|>)/,
   "Feature folders must remain open as the desktop/no-JavaScript fallback."));
 assert.match(app, /window\.matchMedia\("\(max-width: 900px\)"\)/);
@@ -620,7 +624,10 @@ assert.match(functionBlock(app, "applyModeLanguage", "applyDynamicLanguageText")
 assert.doesNotMatch(index, /Final Smart Spending|Open the final Smart Spending app/i);
 assert.doesNotMatch(app, /Future app slot|Your final Smart Spending app/i);
 assert.match(index, /<strong>Smart Spending<\/strong>[\s\S]*?safe money challenge/i);
-assert.match(app, /title: "Money mission"[\s\S]*?save, spend, or share/);
+// Daily Spark's rotating prompts were removed; the app shortcuts live in More Apps.
+assert.doesNotMatch(app, /sparkPrompts|nextDailySpark|#newSpark/);
+assert.match(index, /id="moreApps"[\s\S]*?data-open-app-link="spending"[\s\S]*?data-open-app-link="recipe"[\s\S]*?id="littleElementsLab"/,
+  "More Apps must keep the only child entries to Smart Spending, FlavorNest, and the Periodic Table.");
 
 const todayPlanRenderer = functionBlock(app, "renderTodayPlan", "renderAppAccessRules");
 assert.match(todayPlanRenderer, /disabled aria-disabled=\\"true\\"/,

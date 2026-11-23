@@ -428,32 +428,6 @@
       "Put away one thing without being asked.",
       "Use calm words to solve a tiny problem."
     ];
-    const sparkPrompts = [
-      {
-        title: "Explorer burst",
-        text: "Open Explorer Lab, learn one fact, then tell someone at home what surprised you."
-      },
-      {
-        title: "Mini maker moment",
-        text: "Use Creator Studio to plan a safe 20-second clip about something you know well."
-      },
-      {
-        title: "Move and reset",
-        text: "Take a short movement break, breathe slowly, then come back ready for your next task."
-      },
-      {
-        title: "Story spotlight",
-        text: "Read one Story Theater page using a different voice for each character."
-      },
-      {
-        title: "Kindness signal",
-        text: "Do one helpful thing quietly, then mark a daily win when you finish."
-      },
-      {
-        title: "Money mission",
-        text: "Open Smart Spending and try one safe money choice: save, spend, or share."
-      }
-    ];
     const DEFAULT_STATE = {
       "activeChild": "",
       "familyName": "KiddoSprout Family",
@@ -6827,12 +6801,6 @@
       document.querySelector("#kindnessPoints").textContent = (child.kindnessPoints || 0) + " points";
     }
 
-    function renderDailySpark(child) {
-      const spark = sparkPrompts[Number(child.sparkIndex || 0) % sparkPrompts.length];
-      document.querySelector("#sparkTitle").textContent = spark.title;
-      document.querySelector("#sparkText").textContent = spark.text;
-    }
-
     function renderReadingLog(child) {
       const log = child.readingLog || [];
       const total = log.reduce((sum, item) => sum + Number(item.minutes || 0), 0);
@@ -7065,7 +7033,6 @@
       renderHomeworkMode(child);
       renderDailyGoalBoard(child);
       renderKindnessQuest(child);
-      renderDailySpark(child);
       renderReadingLog(child);
       renderHealthyBreaks(child);
       renderHomeschoolLearning(child);
@@ -7667,20 +7634,6 @@
       renderKindnessQuest(child);
       queueSave();
       showToast("New kindness quest ready.");
-    }
-
-    function nextDailySpark() {
-      const child = currentChild();
-      if (!child) {
-        showToast("Add a child profile first.");
-        return;
-      }
-      ensureChildAppState(child);
-      child.sparkIndex = Number(child.sparkIndex || 0) + 1;
-      renderDailySpark(child);
-      queueSave();
-      showToast("New daily spark ready.");
-      celebrateElement(document.querySelector(".spark-card"));
     }
 
     function completeKindnessQuest() {
@@ -9264,7 +9217,6 @@
     window.addEventListener("hashchange", synchronizeModeRoute);
     document.querySelector("#saveNow").addEventListener("click", () => saveState(true));
     document.querySelector("#resetPlan").addEventListener("click", resetTodayPlan);
-    document.querySelector("#newSpark").addEventListener("click", nextDailySpark);
     parentHomeworkToggle.addEventListener("change", toggleHomeworkMode);
     document.querySelector("#resetDailyWins").addEventListener("click", resetDailyWins);
     document.querySelector("#completeKindness").addEventListener("click", completeKindnessQuest);

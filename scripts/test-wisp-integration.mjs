@@ -590,7 +590,7 @@ test("the external new Wisp is linked only from the parent view, safely", async 
   assert.match(external[0], /aria-label="Open Wisp \(separate app, opens in a new tab\)"/);
   const parentCard = index.slice(index.indexOf('id="familyCallParent"'), index.indexOf("</section>", index.indexOf('id="familyCallParent"')));
   assert.ok(parentCard.includes('id="openNewWisp"'), "the external Wisp link must sit inside the parent-only Wisp card");
-  for (const childId of ['id="familyCallChild"', 'id="dailyWispTitle"']) {
+  for (const childId of ['id="familyCallChild"', 'id="moreApps"']) {
     const start = index.indexOf(childId);
     const card = index.slice(start, index.indexOf("</section>", start));
     assert.ok(start > 0 && !/https:\/\/wisp-/.test(card), `${childId} must keep children on the protected family-only Wisp`);
