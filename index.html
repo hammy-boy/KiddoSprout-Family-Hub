@@ -906,68 +906,65 @@
         </div>
       </section>
 
-      <section class="card child-only" id="avatarStudio" aria-label="Avatar studio" style="margin-bottom: 18px;">
+      <section class="card child-only avatar-studio" id="avatarStudio" aria-labelledby="avatarStudioTitle" style="margin-bottom: 18px;">
         <div class="card-head">
           <div>
-            <h2 data-i18n="child.avatar">Avatar Studio</h2>
-            <p class="small">Pick your profile color, icon, and costume.</p>
+            <h2 id="avatarStudioTitle" data-i18n="child.avatar">Avatar Studio</h2>
+            <p class="small">Pick a picture, a colour, and an outfit, then save your look.</p>
           </div>
-          <button class="tiny" id="saveKidAvatar" data-i18n="child.saveLook">Save Look</button>
         </div>
-        <div class="avatar-preview">
-          <div class="big-avatar" id="kidAvatarPreview">A</div>
-          <div>
+        <div class="avatar-studio-layout">
+          <div class="avatar-stage">
+            <div class="big-avatar" id="kidAvatarPreview" aria-hidden="true">⭐</div>
             <strong id="kidAvatarName">Your avatar</strong>
-            <p class="small" id="kidCostumePreview">Costume: Explorer</p>
+            <span class="avatar-costume-chip" id="kidCostumePreview">🧭 Explorer</span>
+            <button class="approve" id="saveKidAvatar" type="button" data-i18n="child.saveLook">Save Look</button>
           </div>
-        </div>
-        <div class="signup-form" style="margin-top: 14px;">
-          <div class="grid two">
-            <div class="avatar-control">
-              <label class="small" for="kidAvatarIcon">Avatar icon</label>
-              <select id="kidAvatarIcon">
-                <option value="star">Star</option>
-                <option value="bolt">Bolt</option>
-                <option value="book">Book</option>
-                <option value="rocket">Rocket</option>
-                <option value="heart">Heart</option>
-                <option value="smile">Smile</option>
-                <option value="rainbow">Rainbow</option>
-                <option value="leaf">Leaf</option>
-                <option value="crown">Crown</option>
-              </select>
-              <div class="avatar-choice-grid" role="group" aria-label="Profile picture choices">
-                <button type="button" data-avatar-choice="star" aria-label="Star picture" aria-pressed="false">★</button>
-                <button type="button" data-avatar-choice="smile" aria-label="Smile picture" aria-pressed="false">☺</button>
-                <button type="button" data-avatar-choice="heart" aria-label="Heart picture" aria-pressed="false">♥</button>
-                <button type="button" data-avatar-choice="rocket" aria-label="Rocket picture" aria-pressed="false">▲</button>
-                <button type="button" data-avatar-choice="rainbow" aria-label="Rainbow picture" aria-pressed="false">◒</button>
-                <button type="button" data-avatar-choice="leaf" aria-label="Leaf picture" aria-pressed="false">◆</button>
-                <button type="button" data-avatar-choice="crown" aria-label="Crown picture" aria-pressed="false">♛</button>
+          <div class="avatar-options">
+            <input type="hidden" id="kidAvatarIcon" value="star">
+            <input type="hidden" id="kidCostume" value="Explorer">
+            <div class="avatar-field">
+              <span class="avatar-field-label" id="avatarPictureLabel">Picture</span>
+              <div class="avatar-choice-grid" role="group" aria-labelledby="avatarPictureLabel">
+                <button type="button" data-avatar-choice="star" aria-label="Star picture" aria-pressed="false"><span aria-hidden="true">⭐</span></button>
+                <button type="button" data-avatar-choice="smile" aria-label="Smile picture" aria-pressed="false"><span aria-hidden="true">😊</span></button>
+                <button type="button" data-avatar-choice="heart" aria-label="Heart picture" aria-pressed="false"><span aria-hidden="true">💖</span></button>
+                <button type="button" data-avatar-choice="rocket" aria-label="Rocket picture" aria-pressed="false"><span aria-hidden="true">🚀</span></button>
+                <button type="button" data-avatar-choice="rainbow" aria-label="Rainbow picture" aria-pressed="false"><span aria-hidden="true">🌈</span></button>
+                <button type="button" data-avatar-choice="leaf" aria-label="Leaf picture" aria-pressed="false"><span aria-hidden="true">🍃</span></button>
+                <button type="button" data-avatar-choice="crown" aria-label="Crown picture" aria-pressed="false"><span aria-hidden="true">👑</span></button>
+                <button type="button" data-avatar-choice="bolt" aria-label="Lightning bolt picture" aria-pressed="false"><span aria-hidden="true">⚡</span></button>
+                <button type="button" data-avatar-choice="book" aria-label="Books picture" aria-pressed="false"><span aria-hidden="true">📚</span></button>
               </div>
             </div>
-            <div class="avatar-control">
-              <label class="small" for="kidAvatarColorText">Avatar color</label>
-              <div class="avatar-color-picker">
-                <span class="color-wheel-control">
-                  <input id="kidAvatarColor" type="color" value="#147d7f" aria-label="Avatar color wheel">
-                </span>
-                <div class="avatar-color-text-entry">
-                  <input id="kidAvatarColorText" type="text" value="#147d7f" placeholder="Type light green or #147d7f" aria-describedby="kidAvatarColorHelp">
-                  <span class="avatar-color-help" id="kidAvatarColorHelp">Spaces work too — try “sky blue” or “hot pink”.</span>
-                </div>
+            <div class="avatar-field">
+              <span class="avatar-field-label" id="avatarColourLabel">Colour</span>
+              <div class="avatar-swatch-grid" role="group" aria-labelledby="avatarColourLabel">
+                <button type="button" data-avatar-swatch="#147d7f" aria-label="Teal" aria-pressed="false" style="--swatch: #147d7f;"></button>
+                <button type="button" data-avatar-swatch="#0284c7" aria-label="Sky blue" aria-pressed="false" style="--swatch: #0284c7;"></button>
+                <button type="button" data-avatar-swatch="#2563eb" aria-label="Ocean blue" aria-pressed="false" style="--swatch: #2563eb;"></button>
+                <button type="button" data-avatar-swatch="#7c3aed" aria-label="Purple" aria-pressed="false" style="--swatch: #7c3aed;"></button>
+                <button type="button" data-avatar-swatch="#db2777" aria-label="Pink" aria-pressed="false" style="--swatch: #db2777;"></button>
+                <button type="button" data-avatar-swatch="#dc2626" aria-label="Red" aria-pressed="false" style="--swatch: #dc2626;"></button>
+                <button type="button" data-avatar-swatch="#ea580c" aria-label="Orange" aria-pressed="false" style="--swatch: #ea580c;"></button>
+                <button type="button" data-avatar-swatch="#b45309" aria-label="Sunset gold" aria-pressed="false" style="--swatch: #b45309;"></button>
+                <button type="button" data-avatar-swatch="#15803d" aria-label="Forest green" aria-pressed="false" style="--swatch: #15803d;"></button>
+                <button type="button" data-avatar-swatch="#475569" aria-label="Storm grey" aria-pressed="false" style="--swatch: #475569;"></button>
+                <label class="avatar-custom-colour" title="Make your own colour">
+                  <input id="kidAvatarColor" type="color" value="#147d7f" aria-label="Make your own colour">
+                </label>
               </div>
             </div>
-            <div class="avatar-control">
-              <label class="small" for="kidCostume">Costume</label>
-              <select id="kidCostume">
-                <option value="Explorer">Explorer</option>
-                <option value="Space Pilot">Space Pilot</option>
-                <option value="Story Wizard">Story Wizard</option>
-                <option value="Dance Captain">Dance Captain</option>
-                <option value="Ocean Guide">Ocean Guide</option>
-                <option value="Inventor">Inventor</option>
-              </select>
+            <div class="avatar-field">
+              <span class="avatar-field-label" id="avatarOutfitLabel">Outfit</span>
+              <div class="avatar-costume-grid" role="group" aria-labelledby="avatarOutfitLabel">
+                <button type="button" data-costume-choice="Explorer" aria-pressed="false"><span aria-hidden="true">🧭</span>Explorer</button>
+                <button type="button" data-costume-choice="Space Pilot" aria-pressed="false"><span aria-hidden="true">🧑‍🚀</span>Space Pilot</button>
+                <button type="button" data-costume-choice="Story Wizard" aria-pressed="false"><span aria-hidden="true">🧙</span>Story Wizard</button>
+                <button type="button" data-costume-choice="Dance Captain" aria-pressed="false"><span aria-hidden="true">💃</span>Dance Captain</button>
+                <button type="button" data-costume-choice="Ocean Guide" aria-pressed="false"><span aria-hidden="true">🌊</span>Ocean Guide</button>
+                <button type="button" data-costume-choice="Inventor" aria-pressed="false"><span aria-hidden="true">🔧</span>Inventor</button>
+              </div>
             </div>
           </div>
         </div>
@@ -977,9 +974,9 @@
         <div class="card-head">
           <div>
             <h2 data-i18n="child.badges">Badge Shelf</h2>
-            <p class="small">Badges unlock as you finish healthy activities.</p>
+            <p class="small">Earn a badge for each healthy habit. The bar shows how close you are.</p>
           </div>
-          <strong id="badgeCount">0/0</strong>
+          <strong class="badge-count" id="badgeCount" aria-live="polite">0 of 0 earned</strong>
         </div>
         <div class="badge-grid" id="badgeShelf"></div>
       </section>

@@ -2652,173 +2652,316 @@
       font-weight: 900;
     }
 
-    .avatar-preview {
+    .avatar-studio-layout {
       display: grid;
-      grid-template-columns: 76px minmax(0, 1fr);
-      gap: 14px;
-      align-items: center;
-      padding: 14px;
+      grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .avatar-stage {
+      position: sticky;
+      top: 90px;
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      padding: 22px 16px;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #f7faf6;
+      border-radius: 20px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--teal) 16%, transparent), transparent 62%),
+        var(--panel);
     }
 
     .big-avatar {
+      --avatar-colour: var(--teal);
       display: grid;
       place-items: center;
-      width: 76px;
-      height: 76px;
-      border-radius: 8px;
-      color: white;
-      background: var(--teal);
-      font-size: 26px;
-      font-weight: 900;
-      box-shadow: 0 12px 24px rgba(23, 32, 42, 0.16);
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: var(--avatar-colour);
+      font-size: 64px;
+      line-height: 1;
+      box-shadow:
+        0 0 0 6px var(--panel),
+        0 0 0 10px color-mix(in srgb, var(--avatar-colour) 45%, transparent),
+        0 18px 34px rgba(23, 32, 42, 0.22);
       animation: avatarPulse 2600ms ease-in-out infinite;
+    }
+
+    .avatar-stage strong {
+      margin-top: 8px;
+      font-size: 1.15rem;
+    }
+
+    .avatar-costume-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: var(--ink);
+      background: color-mix(in srgb, var(--teal) 14%, transparent);
+      font-weight: 800;
+    }
+
+    .avatar-stage .approve {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 6px;
+    }
+
+    .avatar-options {
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .avatar-field {
+      display: grid;
+      gap: 10px;
+    }
+
+    .avatar-field-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .avatar-choice-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .avatar-control {
-      display: grid;
-      min-width: 0;
-      align-content: start;
-      gap: 7px;
+      grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+      gap: 10px;
     }
 
     .avatar-choice-grid button {
       display: grid;
       place-items: center;
-      min-width: 34px;
-      min-height: 40px;
-      border: 2px solid transparent;
-      border-radius: 50%;
-      color: var(--ink);
-      background:
-        linear-gradient(135deg, #ffffff, #eef7f4);
-      font-size: 21px;
-      box-shadow: 0 8px 16px rgba(23, 32, 42, 0.08);
+      min-height: 56px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+      font-size: 30px;
+      line-height: 1;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
     }
 
     .avatar-choice-grid button:hover {
-      transform: translateY(-3px) rotate(-3deg);
-      border-color: rgba(20, 125, 127, 0.28);
+      transform: translateY(-2px);
+      border-color: var(--teal);
     }
 
-    .avatar-choice-grid button.active {
-      color: white;
-      border-color: white;
-      background: linear-gradient(135deg, var(--teal), var(--blue));
-      box-shadow: 0 10px 22px rgba(20, 125, 127, 0.26), 0 0 0 3px rgba(20, 125, 127, 0.18);
+    .avatar-choice-grid button.active,
+    .avatar-costume-grid button.active {
+      border-color: var(--teal);
+      background: color-mix(in srgb, var(--teal) 16%, var(--panel));
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 35%, transparent);
     }
 
-    .color-wheel-control {
+    .avatar-swatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .avatar-swatch-grid button,
+    .avatar-custom-colour {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      min-height: 48px;
+      padding: 0;
+      border: 3px solid var(--panel);
+      border-radius: 50%;
+      background: var(--swatch);
+      box-shadow: 0 0 0 2px var(--line);
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .avatar-swatch-grid button:hover {
+      transform: scale(1.08);
+    }
+
+    .avatar-swatch-grid button.active,
+    .avatar-custom-colour.active {
+      box-shadow: 0 0 0 3px var(--ink);
+    }
+
+    .avatar-swatch-grid button.active::after {
+      content: "✓";
+      position: absolute;
+      inset: 0;
       display: grid;
       place-items: center;
-      width: 84px;
-      height: 84px;
-      margin-top: 10px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle, white 0 30%, transparent 31%),
-        conic-gradient(#f24c4c, #f4c14a, #72bd63, #26b5c7, #6467d8, #d65ac3, #f24c4c);
-      box-shadow: inset 0 0 0 3px white, 0 10px 22px rgba(23, 32, 42, 0.16);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
     }
 
-    .color-wheel-control input[type="color"] {
-      width: 54px;
-      height: 54px;
-      padding: 0;
-      border: 4px solid white;
-      border-radius: 50%;
+    .avatar-custom-colour {
+      display: grid;
+      place-items: center;
       overflow: hidden;
-      background: transparent;
+      background: conic-gradient(#f24c4c, #f4c14a, #72bd63, #26b5c7, #6467d8, #d65ac3, #f24c4c);
+    }
+
+    .avatar-custom-colour input[type="color"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
       cursor: pointer;
-      box-shadow: 0 5px 14px rgba(23, 32, 42, 0.18);
     }
 
-    .color-wheel-control input[type="color"]::-webkit-color-swatch-wrapper {
-      padding: 0;
+    .avatar-custom-colour:has(input:focus-visible) {
+      outline: 3px solid var(--focus-ring, #5b3a82);
+      outline-offset: 3px;
     }
 
-    .color-wheel-control input[type="color"]::-webkit-color-swatch {
-      border: 0;
-      border-radius: 50%;
-    }
-
-    .avatar-color-picker {
+    .avatar-costume-grid {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .avatar-costume-grid button {
+      display: flex;
       align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 8px 14px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      color: var(--ink);
+      background: var(--panel);
+      font-weight: 800;
+      text-align: left;
     }
 
-    .avatar-color-picker input[type="text"] {
-      min-width: 0;
+    .avatar-costume-grid button span {
+      font-size: 24px;
+      line-height: 1;
     }
 
-    .avatar-color-text-entry {
-      display: grid;
-      min-width: 0;
-      gap: 7px;
+    @media (max-width: 720px) {
+      .avatar-studio-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .avatar-stage {
+        position: static;
+      }
     }
 
-    .avatar-color-help {
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 750;
-      line-height: 1.35;
+    .badge-count {
+      --earned: 0%;
+      display: inline-grid;
+      gap: 6px;
+      min-width: 150px;
+      font-size: 0.95rem;
+      text-align: right;
+    }
+
+    .badge-count::after {
+      content: "";
+      height: 8px;
+      border-radius: 999px;
+      background:
+        linear-gradient(90deg, var(--gold) var(--earned), color-mix(in srgb, var(--line) 70%, transparent) var(--earned));
     }
 
     .badge-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
     }
 
     .badge {
       display: grid;
-      grid-template-columns: 42px minmax(0, 1fr);
-      gap: 10px;
-      align-items: center;
-      min-height: 70px;
+      justify-items: center;
+      align-content: start;
+      gap: 8px;
+      padding: 18px 14px 16px;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px;
-      background: #f8faf7;
-      opacity: 0.62;
-      transition: opacity 180ms ease, transform 180ms ease, border-color 180ms ease, background 180ms ease;
+      border-radius: 18px;
+      text-align: center;
+      background: var(--panel);
+      transition: transform 180ms ease, box-shadow 180ms ease;
     }
 
     .badge:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(23, 32, 42, 0.12);
+    }
+
+    .badge-medal {
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--line) 60%, var(--panel));
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    .badge.locked .badge-medal span {
+      filter: grayscale(1);
+      opacity: 0.55;
     }
 
     .badge.unlocked {
-      border-color: rgba(20, 125, 127, 0.42);
-      background: #e8f4f1;
-      opacity: 1;
+      border-color: color-mix(in srgb, var(--gold) 70%, var(--line));
+      background:
+        radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 70%),
+        var(--panel);
       animation: gentlePop 280ms ease both;
     }
 
-    .badge-mark {
-      display: grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      color: white;
-      background: var(--muted);
-      font-weight: 900;
+    .badge.unlocked .badge-medal {
+      background: radial-gradient(circle at 35% 30%, #fff6cf, #f5c84c 55%, #d99a1e);
+      box-shadow: 0 0 0 4px var(--panel), 0 0 0 7px #f5c84c, 0 10px 22px rgba(217, 154, 30, 0.35);
     }
 
-    .badge.unlocked .badge-mark {
+    .badge strong {
+      margin-top: 4px;
+      font-size: 1.02rem;
+    }
+
+    .badge-detail {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
+    .badge-progress {
+      width: 100%;
+      height: 8px;
+      margin-top: 4px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--line) 70%, transparent);
+    }
+
+    .badge-progress span {
+      display: block;
+      width: var(--progress);
+      height: 100%;
+      border-radius: inherit;
       background: var(--teal);
+    }
+
+    .badge.unlocked .badge-progress span {
+      background: #e0a82e;
+    }
+
+    .badge-status {
+      font-size: 0.85rem;
+      font-weight: 800;
     }
 
     .profile-btn strong,
@@ -3507,7 +3650,7 @@
     .track {
       height: 10px;
       border-radius: 999px;
-      background: #e8eeea;
+      background: color-mix(in srgb, var(--line) 70%, transparent);
       overflow: hidden;
     }
 
@@ -4580,11 +4723,13 @@
       box-shadow: 0 12px 28px rgba(0, 8, 18, .24), inset 0 1px 0 rgba(255, 255, 255, .06);
     }
 
-    body.theme-night.mode-child .badge {
-      opacity: .8;
+    body.theme-night.mode-child .badge.unlocked {
+      border-color: rgba(245, 200, 76, .6);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 200, 76, .2), transparent 70%),
+        linear-gradient(145deg, rgba(27, 61, 72, .98), rgba(10, 35, 46, .98));
     }
 
-    body.theme-night.mode-child .badge.unlocked,
     body.theme-night.mode-child .plan-item.done {
       border-color: rgba(86, 222, 212, .52);
       background:
@@ -4593,12 +4738,6 @@
       opacity: 1;
     }
 
-    body.theme-night.mode-child .badge .badge-mark {
-      color: #f2fbff;
-      background: #315463;
-    }
-
-    body.theme-night.mode-child .badge.unlocked .badge-mark,
     body.theme-night.mode-child .plan-item button:not(:disabled) {
       color: #052329;
       background: linear-gradient(135deg, #6de8d9, #75cbed);
@@ -5140,7 +5279,7 @@
       }
 
       .avatar-choice-grid {
-        grid-template-columns: repeat(4, minmax(44px, 1fr));
+        grid-template-columns: repeat(5, minmax(48px, 1fr));
       }
 
       .parent-welcome {
@@ -5599,6 +5738,7 @@
       .google-auth-button:hover,
       body.theme-night #parentStatus .metric:hover,
       .avatar-choice-grid button:hover,
+      .avatar-swatch-grid button:hover,
       .badge:hover,
       .hub-card:hover,
       .hub-card:hover::after,

@@ -737,11 +737,18 @@ assert.match(index, /<section class="card" id="approveRequests" aria-labelledby=
 assert.match(index, /class="grid parent-only parent-controls-layout"/,
   "Parent controls must have a layout that uses the available dashboard width.");
 
-assert.equal((index.match(/data-avatar-choice="[^\"]+"[^>]*aria-pressed="false"/g) || []).length, 7);
-assert.match(index, /class="avatar-choice-grid" role="group" aria-label="Profile picture choices"/);
-assert.match(index, /<label class="small" for="kidAvatarIcon">Avatar icon<\/label>/);
-assert.match(index, /<label class="small" for="kidAvatarColorText">Avatar color<\/label>/);
-assert.match(index, /<label class="small" for="kidCostume">Costume<\/label>/);
+// Avatar Studio: big tap targets for every picture, colour, and outfit, no
+// free-text colour field, and each group named for screen readers.
+assert.equal((index.match(/data-avatar-choice="[^"]+"[^>]*aria-pressed="false"/g) || []).length, 9,
+  "every saved avatar icon must have a picture button");
+assert.equal((index.match(/data-avatar-swatch="#[0-9a-f]{6}"[^>]*aria-label="[^"]+"[^>]*aria-pressed="false"/g) || []).length, 10);
+assert.equal((index.match(/data-costume-choice="[^"]+"[^>]*aria-pressed="false"/g) || []).length, 6);
+assert.doesNotMatch(index, /kidAvatarColorText|Type light green/, "the #hex colour text box must stay removed");
+assert.match(index, /<input id="kidAvatarColor" type="color"[^>]*aria-label="Make your own colour">/);
+for (const group of ["avatar-choice-grid", "avatar-swatch-grid", "avatar-costume-grid"]) {
+  assert.match(index, new RegExp(`class="${group}" role="group" aria-labelledby="avatar\\w+Label"`));
+}
+assert.doesNotMatch(app, /bolt: "!"|book: "B"/, "avatar pictures must be real emoji, not placeholder letters");
 assert.match(app, /button\.setAttribute\("aria-pressed", String\(selected\)\)/);
 
 assert.match(style, /\.feature-sidebar\s*\{[\s\S]*?max-height:\s*calc\(100dvh - 100px\);[\s\S]*?overflow-y:\s*auto;/);
@@ -784,7 +791,8 @@ assert.match(style, /\.switch\s*\{[\s\S]*?width:\s*54px;[\s\S]*?height:\s*44px;/
 assert.match(style, /\.switch input\s*\{[\s\S]*?inset:\s*0;[\s\S]*?width:\s*100%;[\s\S]*?height:\s*100%;/,
   "A switch's native checkbox must fill the full visible target.");
 assert.match(style, /\.switch:has\(input:focus-visible\)/);
-assert.match(style, /\.avatar-choice-grid\s*\{[\s\S]*?repeat\(auto-fit, minmax\(44px, 1fr\)\)/);
+assert.match(style, /\.avatar-choice-grid\s*\{[\s\S]*?repeat\(auto-fit, minmax\(56px, 1fr\)\)/);
+assert.match(style, /\.avatar-swatch-grid button,\s*\.avatar-custom-colour\s*\{[\s\S]*?width:\s*48px;[\s\S]*?height:\s*48px;/);
 assert.match(style, /@media \(max-width: 900px\)[\s\S]*?\.topbar > \*\s*\{[\s\S]*?min-width:\s*0;[\s\S]*?max-width:\s*100%;/);
 assert.match(style, /@media \(max-width: 900px\)[\s\S]*?\.feature-sidebar\s*\{[\s\S]*?align-items:\s*start;[\s\S]*?\.feature-sidebar > \.sidebar-title\s*\{[\s\S]*?grid-column:\s*1 \/ -1;/,
   "An opened mobile feature folder must not stretch every closed folder to the same height.");

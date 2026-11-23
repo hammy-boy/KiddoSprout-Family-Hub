@@ -154,12 +154,21 @@
     const editChildWarning = document.querySelector("#editChildWarning");
     const kidAvatarIcon = document.querySelector("#kidAvatarIcon");
     const kidAvatarColor = document.querySelector("#kidAvatarColor");
-    const kidAvatarColorText = document.querySelector("#kidAvatarColorText");
     const kidCostume = document.querySelector("#kidCostume");
     const kidAvatarPreview = document.querySelector("#kidAvatarPreview");
     const kidAvatarName = document.querySelector("#kidAvatarName");
     const kidCostumePreview = document.querySelector("#kidCostumePreview");
     const avatarChoiceButtons = document.querySelectorAll("[data-avatar-choice]");
+    const avatarSwatchButtons = document.querySelectorAll("[data-avatar-swatch]");
+    const costumeChoiceButtons = document.querySelectorAll("[data-costume-choice]");
+    const COSTUME_EMOJI = {
+      "Explorer": "🧭",
+      "Space Pilot": "🧑‍🚀",
+      "Story Wizard": "🧙",
+      "Dance Captain": "💃",
+      "Ocean Guide": "🌊",
+      "Inventor": "🔧"
+    };
     const flyerAllowedToggle = document.querySelector("#flyerAllowedToggle");
     const flyerAllowedLabel = document.querySelector("#flyerAllowedLabel");
     const parentHomeworkToggle = document.querySelector("#parentHomeworkToggle");
@@ -5566,50 +5575,21 @@
 
     function avatarSymbol(icon, fallbackName) {
       const symbols = {
-        star: "★",
-        bolt: "!",
-        book: "B",
-        rocket: "▲",
-        heart: "♥",
-        smile: "☺",
-        rainbow: "◒",
-        leaf: "◆",
-        crown: "♛"
+        star: "⭐",
+        bolt: "⚡",
+        book: "📚",
+        rocket: "🚀",
+        heart: "💖",
+        smile: "😊",
+        rainbow: "🌈",
+        leaf: "🍃",
+        crown: "👑"
       };
       return symbols[icon] || (fallbackName || "?").slice(0, 1).toUpperCase();
     }
 
     function safeAvatarColor(color) {
       return /^#[0-9a-f]{6}$/i.test(color || "") ? color : "#147d7f";
-    }
-
-    function colorTextToHex(value) {
-      const text = String(value || "").trim();
-      if (/^#[0-9a-f]{6}$/i.test(text)) {
-        return text;
-      }
-      const canvas = document.createElement("canvas");
-      canvas.width = 1;
-      canvas.height = 1;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) {
-        return "";
-      }
-
-      const candidates = [text];
-      const compactColorName = text.replace(/[\s_-]+/g, "");
-      if (compactColorName && compactColorName !== text) {
-        candidates.push(compactColorName);
-      }
-
-      for (const candidate of candidates) {
-        ctx.fillStyle = "#000000";
-        ctx.fillStyle = candidate;
-        if (ctx.fillStyle !== "#000000" || /^black$/i.test(candidate)) {
-          return ctx.fillStyle;
-        }
-      }
-      return "";
     }
 
     function createDefaultChild(name, dateOfBirth, age, device, avatarIcon, avatarColor, costume, schoolYear, emergencyContact, careNote) {
@@ -6057,7 +6037,7 @@
       const achievements = child.achievementChart;
       subtitle.textContent = achievementEditorUnlocked
         ? `Parent controls are ready for ${child.name}'s goals.`
-        : `${child.name} can see every goal here. A parent passcode is needed to make changes.`;
+        : `Goals ${child.name} is growing with the family. Each star brings a reward closer.`;
       total.textContent = `${achievements.length} ${achievements.length === 1 ? "goal" : "goals"}`;
       achievementChartList.innerHTML = achievements.length
         ? achievements.map((achievement, index) => {
@@ -6640,7 +6620,7 @@
         kidAvatarPreview.textContent = "KS";
         kidAvatarPreview.style.background = "#147d7f";
         kidAvatarName.textContent = "Add a child profile";
-        kidCostumePreview.textContent = "Costume: not set";
+        kidCostumePreview.textContent = "Outfit not set";
         return;
       }
       const icon = kidAvatarIcon.value || child.avatarIcon || "star";
@@ -6648,19 +6628,24 @@
       const costume = kidCostume.value || child.costume || "Explorer";
       kidAvatarPreview.textContent = avatarSymbol(icon, child.name);
       kidAvatarPreview.style.background = color;
+      kidAvatarPreview.style.setProperty("--avatar-colour", color);
       kidAvatarName.textContent = child.name + "'s avatar";
-      kidCostumePreview.textContent = "Costume: " + costume;
-      avatarChoiceButtons.forEach((button) => {
-        const selected = button.dataset.avatarChoice === icon;
+      kidCostumePreview.textContent = (COSTUME_EMOJI[costume] ? COSTUME_EMOJI[costume] + " " : "") + costume;
+      const markChoice = (buttons, isSelected) => buttons.forEach((button) => {
+        const selected = isSelected(button);
         button.classList.toggle("active", selected);
         button.setAttribute("aria-pressed", String(selected));
       });
+      markChoice(avatarChoiceButtons, (button) => button.dataset.avatarChoice === icon);
+      markChoice(avatarSwatchButtons, (button) => button.dataset.avatarSwatch.toLowerCase() === color.toLowerCase());
+      const presetColour = [...avatarSwatchButtons].some((button) => button.dataset.avatarSwatch.toLowerCase() === color.toLowerCase());
+      kidAvatarColor.closest(".avatar-custom-colour")?.classList.toggle("active", !presetColour);
+      markChoice(costumeChoiceButtons, (button) => button.dataset.costumeChoice === costume);
     }
 
     function renderKidAvatarStudio(child) {
       kidAvatarIcon.value = child.avatarIcon || "star";
       kidAvatarColor.value = safeAvatarColor(child.avatarColor);
-      kidAvatarColorText.value = safeAvatarColor(child.avatarColor);
       kidCostume.value = child.costume || "Explorer";
       updateKidAvatarPreview();
     }
@@ -6672,9 +6657,8 @@
         return;
       }
       child.avatarIcon = kidAvatarIcon.value;
-      child.avatarColor = safeAvatarColor(colorTextToHex(kidAvatarColorText.value) || kidAvatarColor.value);
+      child.avatarColor = safeAvatarColor(kidAvatarColor.value);
       kidAvatarColor.value = child.avatarColor;
-      kidAvatarColorText.value = child.avatarColor;
       child.costume = kidCostume.value;
       render();
       queueSave();
@@ -6687,78 +6671,66 @@
       const completed = child.completedTasks || [];
       const streaks = child.streaks || {};
       const longestStreak = Math.max(streaks.reading || 0, streaks.homework || 0, streaks.exercise || 0, streaks.chores || 0);
+      const doneToday = todayTasks.filter((task) => completed.includes(task.id)).length;
+      const badge = (mark, title, detail, value, goal, unit) => ({
+        mark,
+        title,
+        detail,
+        value: Math.max(0, Math.min(Number(value) || 0, goal)),
+        goal,
+        unit,
+        unlocked: (Number(value) || 0) >= goal
+      });
       return [
-        {
-          mark: "*",
-          title: "Creator",
-          detail: "Saved an avatar style",
-          unlocked: Boolean(child.costume && child.avatarIcon)
-        },
-        {
-          mark: "4",
-          title: "Homework Hero",
-          detail: "Completed every daily plan card",
-          unlocked: todayTasks.every((task) => completed.includes(task.id))
-        },
-        {
-          mark: "E",
-          title: "Explorer",
-          detail: "Earned 30 Explorer minutes",
-          unlocked: (report.Explorer || 0) >= 30
-        },
-        {
-          mark: "R",
-          title: "Reading Champion",
-          detail: "Earned 30 story minutes",
-          unlocked: (report.Stories || 0) >= 30
-        },
-        {
-          mark: "M",
-          title: "Active Kid",
-          detail: "Earned 20 movement minutes",
-          unlocked: (report.Movement || 0) >= 20
-        },
-        {
-          mark: "30",
-          title: "30-Day Streak Master",
-          detail: "Built any 30-day habit streak",
-          unlocked: longestStreak >= 30
-        }
+        badge("🎨", "Creator", "Save your own avatar look", child.costume && child.avatarIcon ? 1 : 0, 1, ""),
+        badge("✅", "Homework Hero", "Finish every card in today's plan", doneToday, Math.max(1, todayTasks.length), "cards"),
+        badge("🔭", "Explorer", "Spend 30 minutes in Explorer Lab", report.Explorer, 30, "min"),
+        badge("📖", "Reading Champion", "Read stories for 30 minutes", report.Stories, 30, "min"),
+        badge("🏃", "Active Kid", "Move for 20 minutes", report.Movement, 20, "min"),
+        badge("🔥", "Streak Master", "Keep any habit going for 30 days", longestStreak, 30, "days")
       ];
     }
 
     function renderBadgeShelf(child) {
       const badges = childBadges(child);
       const unlocked = badges.filter((badge) => badge.unlocked).length;
-      document.querySelector("#badgeCount").textContent = unlocked + "/" + badges.length;
-      document.querySelector("#badgeShelf").innerHTML = badges.map((badge) => `
-        <article class="badge ${badge.unlocked ? "unlocked" : ""}">
-          <span class="badge-mark">${badge.mark}</span>
-          <span>
-            <strong>${badge.title}</strong>
-            <span class="small">${badge.detail}</span>
-          </span>
-        </article>
-      `).join("");
+      const badgeCount = document.querySelector("#badgeCount");
+      badgeCount.textContent = unlocked + " of " + badges.length + " earned";
+      badgeCount.style.setProperty("--earned", Math.round((unlocked / badges.length) * 100) + "%");
+      document.querySelector("#badgeShelf").innerHTML = badges.map((badge) => {
+        const percent = Math.round((badge.value / badge.goal) * 100);
+        const progress = badge.unlocked
+          ? "Earned!"
+          : badge.unit
+            ? badge.value + " / " + badge.goal + " " + badge.unit
+            : "Not yet";
+        return `
+        <article class="badge ${badge.unlocked ? "unlocked" : "locked"}">
+          <span class="badge-medal" aria-hidden="true"><span>${badge.mark}</span></span>
+          <strong>${badge.title}</strong>
+          <span class="badge-detail">${badge.detail}</span>
+          <span class="badge-progress" role="img" aria-label="${badge.title}: ${progress}" style="--progress: ${percent}%;"><span></span></span>
+          <span class="badge-status">${badge.unlocked ? "🏅 " : "🔒 "}${progress}</span>
+        </article>`;
+      }).join("");
     }
 
     function renderStreaks(child) {
       const streaks = child.streaks || {};
       const items = [
-        ["Reading Streak", Math.max(0, Number(streaks.reading) || 0), "Story pages and reading time"],
-        ["Homework Streak", Math.max(0, Number(streaks.homework) || 0), "Focus sessions and plan work"],
-        ["Exercise Streak", Math.max(0, Number(streaks.exercise) || 0), "Move breaks and active resets"],
-        ["Chore Streak", Math.max(0, Number(streaks.chores) || 0), "Helpful tasks and home routines"]
+        ["📖", "Reading Streak", Math.max(0, Number(streaks.reading) || 0), "Story pages and reading time"],
+        ["✏️", "Homework Streak", Math.max(0, Number(streaks.homework) || 0), "Focus sessions and plan work"],
+        ["🏃", "Exercise Streak", Math.max(0, Number(streaks.exercise) || 0), "Move breaks and active resets"],
+        ["🧹", "Chore Streak", Math.max(0, Number(streaks.chores) || 0), "Helpful tasks and home routines"]
       ];
-      const best = Math.max(...items.map((item) => item[1]), 0);
+      const best = Math.max(...items.map((item) => item[2]), 0);
       document.querySelector("#bestStreak").textContent = best + " days";
-      document.querySelector("#streakShelf").innerHTML = items.map(([title, days, detail]) => `
-        <article class="badge ${days > 0 ? "unlocked" : ""}">
-          <span class="badge-mark">${days}</span>
-          <span>
-            <strong>${title}</strong>
-            <span class="small">${detail}</span>
-          </span>
+      document.querySelector("#streakShelf").innerHTML = items.map(([mark, title, days, detail]) => `
+        <article class="badge streak ${days > 0 ? "unlocked" : "locked"}">
+          <span class="badge-medal" aria-hidden="true"><span>${mark}</span></span>
+          <strong>${title}</strong>
+          <span class="badge-detail">${detail}</span>
+          <span class="badge-status">${days > 0 ? "🔥 " + days + (days === 1 ? " day" : " days") : "Start today"}</span>
         </article>
       `).join("");
     }
@@ -9029,16 +9001,18 @@
     removeChildButton.addEventListener("click", removeSelectedChild);
     document.querySelector("#saveKidAvatar").addEventListener("click", saveKidAvatar);
     kidAvatarIcon.addEventListener("input", updateKidAvatarPreview);
-    kidAvatarColor.addEventListener("input", () => {
-      kidAvatarColorText.value = kidAvatarColor.value;
-      updateKidAvatarPreview();
-    });
-    kidAvatarColorText.addEventListener("input", () => {
-      const color = colorTextToHex(kidAvatarColorText.value);
-      if (color) {
-        kidAvatarColor.value = color;
+    kidAvatarColor.addEventListener("input", updateKidAvatarPreview);
+    avatarSwatchButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        kidAvatarColor.value = safeAvatarColor(button.dataset.avatarSwatch);
         updateKidAvatarPreview();
-      }
+      });
+    });
+    costumeChoiceButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        kidCostume.value = button.dataset.costumeChoice;
+        updateKidAvatarPreview();
+      });
     });
     kidCostume.addEventListener("input", updateKidAvatarPreview);
     avatarChoiceButtons.forEach((button) => {
