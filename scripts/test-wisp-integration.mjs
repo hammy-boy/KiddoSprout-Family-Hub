@@ -580,19 +580,23 @@ test("every Wisp browser script parses as an ES module", async () => {
   }
 });
 
-test("the external new Wisp is linked only from the parent view, safely", async () => {
+test("the new external Wisp opens directly for parents and only through a parent rule for children", async () => {
   const index = await readFile(new URL("index.html", ROOT), "utf8");
+  const app = await readFile(new URL("js.js", ROOT), "utf8");
   const external = [...index.matchAll(/<a\b[^>]*href="https:\/\/wisp-[^"]*"[^>]*>/g)].map((match) => match[0]);
-  assert.equal(external.length, 1, "exactly one link may open the external Wisp app");
-  assert.match(external[0], /id="openNewWisp"/);
-  assert.match(external[0], /target="_blank"/);
-  assert.match(external[0], /rel="noopener noreferrer"/, "the external app must not get a handle on KiddoSprout");
-  assert.match(external[0], /aria-label="Open Wisp \(separate app, opens in a new tab\)"/);
-  const parentCard = index.slice(index.indexOf('id="familyCallParent"'), index.indexOf("</section>", index.indexOf('id="familyCallParent"')));
-  assert.ok(parentCard.includes('id="openNewWisp"'), "the external Wisp link must sit inside the parent-only Wisp card");
-  for (const childId of ['id="familyCallChild"', 'id="moreApps"']) {
-    const start = index.indexOf(childId);
-    const card = index.slice(start, index.indexOf("</section>", start));
-    assert.ok(start > 0 && !/https:\/\/wisp-/.test(card), `${childId} must keep children on the protected family-only Wisp`);
+  assert.equal(external.length, 2, "exactly the parent and child Wisp cards may open the external Wisp app");
+  for (const tag of external) {
+    assert.match(tag, /target="_blank"/);
+    assert.match(tag, /rel="noopener noreferrer"/, "the external app must not get a handle on KiddoSprout");
   }
+  const parentCard = index.slice(index.indexOf('id="familyCallParent"'), index.indexOf("</section>", index.indexOf('id="familyCallParent"')));
+  assert.match(parentCard, /id="openNewWisp"[^>]*aria-label="Open Wisp \(separate app, opens in a new tab\)"/);
+  const childCard = index.slice(index.indexOf('id="familyCallChild"'), index.indexOf("</section>", index.indexOf('id="familyCallChild"')));
+  assert.match(childCard, /id="openNewWispChild"[^>]*data-open-app-link="wisp"/,
+    "the child Wisp link must go through openLinkedApp so the parent's Allow/Ask/Block rule applies");
+  assert.match(childCard, /data-app-status-label="wisp"/, "children must see whether Wisp is approved");
+  assert.match(app, /wisp: \{ title: "Wisp", initial: "W", kind: "Messaging app", defaultRule: "request" \}/,
+    "Wisp must appear in App Access Rules and default to Ask");
+  const moreApps = index.slice(index.indexOf('id="moreApps"'), index.indexOf("</section>", index.indexOf('id="moreApps"')));
+  assert.doesNotMatch(moreApps, /wisp/i, "no ungated Wisp entry may remain in Child Mode");
 });

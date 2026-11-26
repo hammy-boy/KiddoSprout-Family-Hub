@@ -333,6 +333,9 @@
       story: { title: "Story Theater", initial: "S", kind: "Original books", defaultRule: "allowed" },
       recipe: { title: "FlavorNest", initial: "F", kind: "Recipe app", defaultRule: "allowed" },
       spending: { title: "Smart Spending", initial: "$", kind: "Money app", defaultRule: "allowed" },
+      // The new Wisp is an external app with public communities, so children
+      // reach it only through a parent rule; "Ask" until a parent allows it.
+      wisp: { title: "Wisp", initial: "W", kind: "Messaging app", defaultRule: "request" },
       flyer: { title: "Sprout Flyer", initial: "F", kind: "Game", defaultRule: "request" },
       gameSites: {
         title: "Game Websites",
