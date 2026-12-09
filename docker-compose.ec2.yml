@@ -1,0 +1,19 @@
+# Use explicitly with the base file to exclude the local development override:
+# docker compose -f docker-compose.yml -f docker-compose.ec2.yml up -d --build
+# Requires Docker Compose 2.24.4+ for !override.
+services:
+  kiddosprout:
+    ports: !override
+      - "0.0.0.0:80:80"
+    environment:
+      PORT: "80"
+    restart: unless-stopped
+
+  voice-api:
+    restart: unless-stopped
+
+  blocker-api:
+    restart: unless-stopped
+
+  bank-api:
+    restart: unless-stopped
